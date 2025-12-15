@@ -28,7 +28,7 @@
     {
       "handler": {
         "export": "default",
-        "module": "$import(./modules/rbac)",
+        "module": "$import(./modules/auth)",
         "options": {
           "role": "admin"
         }

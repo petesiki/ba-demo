@@ -5,6 +5,11 @@ node_modules/
 .env
 .env.zuplo
 
+# Private Keys - DO NOT COMMIT
+*.pem
+private_key*
+public_key*
+
 # OS Stuff
 
 .DS_Store
