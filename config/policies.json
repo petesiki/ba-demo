@@ -30,11 +30,23 @@
         "export": "default",
         "module": "$import(./modules/auth)",
         "options": {
-          "role": "admin"
+          "cookieName": "BA_SessionCookie",
+          "cookieMaxAge": 3600
         }
       },
-      "name": "custom-code-inbound",
+      "name": "session-management-inbound",
       "policyType": "custom-code-inbound"
+    },
+    {
+      "handler": {
+        "export": "default",
+        "module": "$import(./modules/session-response)",
+        "options": {
+          "cookieName": "BA_SessionCookie"
+        }
+      },
+      "name": "session-response-outbound",
+      "policyType": "custom-code-outbound"
     }
   ]
 }

@@ -24,8 +24,11 @@
           "policies": {
             "inbound": [
               "api-key-inbound",
-              "custom-code-inbound",
+              "session-management-inbound",
               "rate-limit-inbound"
+            ],
+            "outbound": [
+              "session-response-outbound"
             ]
           }
         },
