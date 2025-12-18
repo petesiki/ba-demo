@@ -1,25 +1,22 @@
 import { importSPKI, importPKCS8, SignJWT, jwtVerify } from "jose";
+import { environment } from "@zuplo/runtime";
 
 function getPrivateKeyPem(): string {
-  const key = process.env.SESSION_PRIVATE_KEY_PEM;
+  const key = environment.SESSION_PRIVATE_KEY_PEM;
   if (!key) {
-    throw new Error(
-      "SESSION_PRIVATE_KEY_PEM environment variable not set. " +
-      "Please configure this in Zuplo dashboard or .env file."
-    );
+    throw new Error("SESSION_PRIVATE_KEY_PEM environment variable is not set");
   }
-  return key;
+  // Handle escaped newlines from environment variables
+  return key.replace(/\\n/g, "\n");
 }
 
 function getPublicKeyPem(): string {
-  const key = process.env.SESSION_PUBLIC_KEY_PEM;
+  const key = environment.SESSION_PUBLIC_KEY_PEM;
   if (!key) {
-    throw new Error(
-      "SESSION_PUBLIC_KEY_PEM environment variable not set. " +
-      "Please configure this in Zuplo dashboard or .env file."
-    );
+    throw new Error("SESSION_PUBLIC_KEY_PEM environment variable is not set");
   }
-  return key;
+  // Handle escaped newlines from environment variables
+  return key.replace(/\\n/g, "\n");
 }
 
 let privateKey: any = null;

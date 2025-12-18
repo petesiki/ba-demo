@@ -5,6 +5,63 @@
     "title": "My Zuplo API"
   },
   "paths": {
+    "/sample/api/public": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "get": {
+        "summary": "Public API endpoint",
+        "description": "Public route with anonymous token injection",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "urlRewriteHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "rewritePattern": "https://ingress.traffic-test.opcm.stackit.cloud.arbeitsagentur.de/sample/api/public"
+            }
+          },
+          "policies": {
+            "inbound": [
+              "api-key-inbound",
+              "public-route-auth-inbound"
+            ],
+            "outbound": []
+          }
+        },
+        "operationId": "get-public-api"
+      }
+    },
+    "/sample/api/protected": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "get": {
+        "summary": "Protected API endpoint",
+        "description": "Protected route requiring user authentication and session validation",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "urlRewriteHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "rewritePattern": "https://ingress.traffic-test.opcm.stackit.cloud.arbeitsagentur.de/sample/api/protected"
+            }
+          },
+          "policies": {
+            "inbound": [
+              "api-key-inbound",
+              "open-id-jwt-auth-inbound",
+              "protected-route-auth-inbound"
+            ],
+            "outbound": [
+              "session-response-outbound"
+            ]
+          }
+        },
+        "operationId": "get-protected-api"
+      }
+    },
     "/v1/todos": {
       "x-zuplo-path": {
         "pathMode": "open-api"
@@ -23,7 +80,7 @@
           },
           "policies": {
             "inbound": [
-              "api-key-inbound",
+              "open-id-jwt-auth-inbound",
               "session-management-inbound",
               "rate-limit-inbound"
             ],

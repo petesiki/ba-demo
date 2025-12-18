@@ -2,6 +2,31 @@
   "policies": [
     {
       "handler": {
+        "export": "default",
+        "module": "$import(./modules/public-route-auth)",
+        "options": {
+          "keycloakTokenEndpoint": "$env(KEYCLOAK_TOKEN_ENDPOINT)",
+          "clientId": "$env(KEYCLOAK_CLIENT_ID)",
+          "clientSecret": "$env(KEYCLOAK_CLIENT_SECRET)",
+          "scope": "email"
+        }
+      },
+      "name": "public-route-auth-inbound",
+      "policyType": "custom-code-inbound"
+    },
+    {
+      "handler": {
+        "export": "default",
+        "module": "$import(./modules/protected-route-auth)",
+        "options": {
+          "cookieName": "BA_SessionCookie"
+        }
+      },
+      "name": "protected-route-auth-inbound",
+      "policyType": "custom-code-inbound"
+    },
+    {
+      "handler": {
         "export": "RateLimitInboundPolicy",
         "module": "$import(@zuplo/runtime)",
         "options": {
@@ -47,6 +72,17 @@
       },
       "name": "session-response-outbound",
       "policyType": "custom-code-outbound"
+    },
+    {
+      "handler": {
+        "export": "OpenIdJwtInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "secret": "a-string-secret-at-least-256-bits-long"
+        }
+      },
+      "name": "open-id-jwt-auth-inbound",
+      "policyType": "open-id-jwt-auth-inbound"
     }
   ]
 }
