@@ -23,7 +23,6 @@
           },
           "policies": {
             "inbound": [
-              "api-key-inbound",
               "public-route-auth-inbound"
             ],
             "outbound": []
